@@ -9,6 +9,12 @@ Trains a wake word for [MuseRooms](https://github.com/muserooms/android) from it
   `wakeword/mel.py` to `voice/MelBands.kt` (both are checked with `tests/mel.json`), and `wakeword/recordings.py` to `voice/WakeWish.kt`.
   A change that breaks either needs a new `VERSION` in both.
 - The app names the tag that Muse checks out (`WakeWordCommands.kt`). Never move a tag.
+- The version says what kind of change it is (Semantic Versioning): **major** for files the released app cannot
+  read, or a changed way to run it; **minor** for a new option, language or way of training; **patch** for fixes
+  that keep the options and the file as they are. The biggest change decides. Before 1.0.0, a minor covers what
+  would be a major.
+- The owner decides the number. Before a release, propose major, minor or patch with the reason in one line, and ask. Never tag
+  a number the owner did not confirm.
 - Everything fetched has a fixed address, a checksum and a license that allows commercial use (`wakeword/materials.py`).
 - Only numpy and onnxruntime. The VM is small: keep the memory low, and every long step able to go on after a stop.
 - What is kept between runs must not come from the owner's voice.
