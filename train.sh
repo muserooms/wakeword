@@ -25,6 +25,21 @@ if [ -r /proc/meminfo ]; then
 fi
 
 mkdir -p work
-[ -x work/venv/bin/python ] || "$python" -m venv work/venv
-work/venv/bin/python -m pip install -q --disable-pip-version-check --only-binary :all: -r requirements.txt
-exec work/venv/bin/python -u -m wakeword train --recordings "$zip" --out "$out"
+# Some systems have no venv, or one without pip: then the packages go into a folder of their own.
+if [ -x work/venv/bin/python ] || "$python" -m venv work/venv >/dev/null 2>&1; then
+  runs=$PWD/work/venv/bin/python
+  "$runs" -c 'import numpy, onnxruntime' 2>/dev/null ||
+    "$runs" -m pip install -q --disable-pip-version-check --only-binary :all: -r requirements.txt ||
+    fail "the packages in requirements.txt could not be installed."
+else
+  rm -rf work/venv
+  runs=$python
+  PYTHONPATH=$PWD/work/packages
+  export PYTHONPATH
+  "$runs" -c 'import numpy, onnxruntime' 2>/dev/null || {
+    "$runs" -m pip --version >/dev/null 2>&1 || fail "Python has neither venv nor pip."
+    "$runs" -m pip install -q --disable-pip-version-check --only-binary :all: --target work/packages -r requirements.txt ||
+      fail "the packages in requirements.txt could not be installed."
+  }
+fi
+exec "$runs" -u -m wakeword train --recordings "$zip" --out "$out"
