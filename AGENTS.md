@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Trains a wake word for [MuseRooms](https://github.com/muserooms/android) from its owner's voice. Muse runs it on its VM.
+Trains a wake word for [MuseRooms](https://github.com/muserooms/android) from its owner's voice. Muse runs it on its VM, or on the owner's computer.
 
 - This repository is public. Never commit a recording, a trained word (`.mrwake`) or anything else made from a person's voice.
 - Code, comments and commit messages are in English. The documents are in English (`README.md`) and Japanese (`docs/ja/`); change

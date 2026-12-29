@@ -13,18 +13,18 @@ You do not run this yourself. You ask Muse for another wake word, and Muse does 
 1. Muse asks which word you want.
 2. The Echo Show shows about 25 short lines, and you say them.
 3. After you press "Send" on the screen, the recordings go to Muse.
-4. Muse runs this program on its VM.
+4. Muse runs this program on its VM, or on your computer if it can use one and you agree.
 5. Muse sends the result to the Echo Show. It comes into use when you press "Change" there.
 
 ## Run it by hand
 
-Needed: Linux or macOS, Python 3.10 or later, 3 GB of free disk and 1.5 GB of free memory.
+Needed: Linux or macOS, Python 3.10 to 3.14 (onnxruntime is not made for 3.15 yet), 3 GB of free disk and 1.5 GB of free memory.
 
 ```sh
 sh train.sh voice.zip wake.mrwake
 ```
 
-`voice.zip` is what the Echo Show sends. The first run downloads about 1 GB of public files into `work/materials` and checks each against a fixed checksum. After a stop, run the same line again: it goes on where it was.
+`voice.zip` is what the Echo Show sends. The first run downloads about 1 GB of public files into `work/materials` and checks each against a fixed checksum. The script takes the first Python on the computer that the packages can be installed for; `PYTHON=python3.13 sh train.sh …` sets one. After a stop, run the same line again: it goes on where it was.
 
 The last lines say `GOOD` or `NOT GOOD` with the reason. Do not use a word that is `NOT GOOD`.
 
