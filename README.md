@@ -2,7 +2,7 @@
 
 [日本語](docs/ja/README.md)
 
-Trains a wake word of your own for [MuseRooms](https://github.com/muserooms/android), such as 「ねえミューズ」. It reacts to **your voice only**: other people saying the same word do not start a conversation.
+Trains a wake word of your own for [MuseRooms](https://github.com/muserooms/android), such as "Hey Jolly". It reacts to **your voice only**: other people saying the same word do not start a conversation.
 
 It is in development. The part in MuseRooms that uses it is not released yet.
 
@@ -31,11 +31,11 @@ The last lines say `GOOD` or `NOT GOOD` with the reason. Do not use a word that 
 With your own WAV files instead of the ZIP:
 
 ```sh
-python -m wakeword train --phrase ねえミューズ --reading "ねえ ミューズ" \
+python -m wakeword train --phrase "Hey Jolly" --reading "ヘイ ジョリー" \
   --owner word/ --sentences sentences/ --talk talk/ --out wake.mrwake
 ```
 
-The reading is in kana. English and other languages are not supported yet.
+The reading is how the word sounds in Japanese kana, for English words too. The program knows Japanese sounds only, and was tried with Japanese words; how well English ones work is not tested yet.
 
 ## How it works
 

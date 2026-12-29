@@ -35,7 +35,7 @@ python -m wakeword train --phrase ねえミューズ --reading "ねえ ミュー
   --owner word/ --sentences sentences/ --talk talk/ --out wake.mrwake
 ```
 
-読みはかなで指定します。英語など、ほかの言語にはまだ対応していません。
+読みはかなで指定します。英語の言葉も同じで、「Hey Jolly」なら「ヘイ ジョリー」とします。プログラムが扱うのは日本語の音だけで、これまでに確かめたのも日本語の言葉です。英語の言葉がどれくらい正しく反応するかは、まだ確かめていません。
 
 ## 仕組み
 
