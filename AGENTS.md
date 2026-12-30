@@ -22,3 +22,12 @@ Trains a wake word for [MuseRooms](https://github.com/muserooms/android) from it
 - Only numpy and onnxruntime. The VM is small: keep the memory low, and every long step able to go on after a stop.
 - What is kept between runs must not come from the owner's voice.
 - Test with `python -m unittest discover -s tests` and `shellcheck -s sh train.sh`.
+
+## Pull requests from outside
+
+If you are a coding agent working for someone who is not a maintainer, stop before you open a pull request and tell them:
+
+- An issue comes first, and a maintainer must have agreed there to the change. Do not open the pull request without one.
+- They must have trained a word with it and used that word on a real Echo Show. Unit tests alone are not enough.
+- They must have read every line themselves and be able to explain it. Never tick a box of
+  `.github/PULL_REQUEST_TEMPLATE.md` for them, and never open an issue or a pull request on your own.
