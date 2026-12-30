@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: The MuseRooms app
+    url: https://github.com/muserooms/android/issues/new/choose
+    about: Recording your voice and changing the wake word are in the app, muserooms/android.
