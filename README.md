@@ -21,7 +21,7 @@ You do not run this yourself. You ask Muse for another wake word, and Muse does 
 
 ## Run it by hand
 
-Needed: Linux or macOS, Python 3.10 to 3.14 (onnxruntime is not made for 3.15 yet), 3 GB of free disk and 1.5 GB of free memory.
+Needed: Linux or macOS, Python 3.10 to 3.14 (onnxruntime is not made for 3.15 yet) and 3 GB of free disk. 1.5 GB of free memory is good to have. With less it says so and goes on; if the system ends it, run the same line again.
 
 ```sh
 sh train.sh voice.zip wake.mrwake
