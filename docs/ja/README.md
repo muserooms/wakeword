@@ -1,5 +1,8 @@
 # MuseRooms Wake Word
 
+[![CI](https://img.shields.io/github/actions/workflow/status/muserooms/wakeword/test.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/muserooms/wakeword/actions/workflows/test.yml)
+[![Coverage](https://img.shields.io/codecov/c/github/muserooms/wakeword?branch=main&label=coverage&logo=codecov&logoColor=white)](https://codecov.io/gh/muserooms/wakeword)
+
 [English](../../README.md)
 
 [MuseRooms](https://github.com/muserooms/android)で使う、自分専用のウェイクワード（「ねえミューズ」など）を学習するプログラムです。**録音した本人の声だけ**に反応し、ほかの人が同じ言葉を言っても会話は始まりません。

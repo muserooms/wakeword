@@ -1,5 +1,8 @@
 # MuseRooms Wake Word
 
+[![CI](https://img.shields.io/github/actions/workflow/status/muserooms/wakeword/test.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/muserooms/wakeword/actions/workflows/test.yml)
+[![Coverage](https://img.shields.io/codecov/c/github/muserooms/wakeword?branch=main&label=coverage&logo=codecov&logoColor=white)](https://codecov.io/gh/muserooms/wakeword)
+
 [日本語](docs/ja/README.md)
 
 Trains a wake word of your own for [MuseRooms](https://github.com/muserooms/android), such as "Hey Jolly". It reacts to **your voice only**: other people saying the same word do not start a conversation.
