@@ -16,9 +16,10 @@ if [ ! -d work/materials ]; then
   free=$(df -Pk . | awk 'NR == 2 { print int($4 / 1024) }')
   [ "$free" -ge 3000 ] || fail "3 GB of free disk are needed; there are $free MB."
 fi
+# Only a word on it: a VM often says it has less than it gives when asked for it.
 if [ -r /proc/meminfo ]; then
   memory=$(awk '/^MemAvailable/ { print int($2 / 1024) }' /proc/meminfo)
-  [ "$memory" -ge 1500 ] || fail "1.5 GB of free memory are needed; there are $memory MB."
+  [ "${memory:-1500}" -ge 1500 ] || echo "NOTE: $memory MB of memory are free, less than 1.5 GB. It goes on; if it is killed, run the same line again." >&2
 fi
 
 has_packages() { "$1" -c 'import numpy, onnxruntime' 2>/dev/null; }
