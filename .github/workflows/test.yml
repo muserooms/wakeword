@@ -3,7 +3,13 @@ name: Test
 on:
   push:
     branches: [main]
+    # Pages need no test.
+    paths: &code
+      - '**'
+      - '!**.md'
+      - '!docs/**'
   pull_request:
+    paths: *code
 
 permissions:
   contents: read
